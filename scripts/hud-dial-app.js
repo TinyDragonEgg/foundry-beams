@@ -43,12 +43,12 @@ class HudDialApp extends HandlebarsApplicationMixin(ApplicationV2) {
     this.hudActive = !this.useHudActivatorButton;
 
     this.colors = Array.isArray(this.beam?.colors) ? this.beam.colors : [];
-    const { mode, radials } = buildHudDialModel(this.beam);
+    this.initialRotation = this.token.document.rotation || 0;
+    const { mode, radials } = buildHudDialModel(this.beam, this.initialRotation);
     console.log(mode, radials)
     this.stepColor = radials.find(r => r.kind === "color")?.step ?? 0;
     this.stepRotation = radials.find(r => r.kind === "rotation")?.step ?? 0;
     this.stepsColor = radials.find(r => r.kind === "color")?.steps ?? 0;
-    this.initialRotation = this.token.document.rotation || 0;
     this.stepsRotation = radials.find(r => r.kind === "rotation")?.steps ?? 0;
     this.angleColorStep = 360 / (this.stepsColor || 1);
     this.angleRotationStep = 360 / (this.stepsRotation || 1);
@@ -63,7 +63,7 @@ console.log("constructor initialRotation", this.initialRotation);
   async _prepareContext(_options) {
     console.log(this.token)
     const beam = this.token.document.getFlag(MOD_NAME, "beam") || {};
-    const { mode, radials } = buildHudDialModel(beam);
+    const { mode, radials } = buildHudDialModel(beam, this.token.document.rotation || 0);
 
     // Refresh settings in case the config was changed while the app is open.
     this.useHudActivatorButton = !!beam?.hudUseActivatorButton;
@@ -180,7 +180,7 @@ console.log("constructor initialRotation", this.initialRotation);
 }
 
 
-export function buildHudDialModel(beam) {
+export function buildHudDialModel(beam, initialRotation = 0) {
   const mode = Number(beam?.controlHudMode ?? 0);
 
   const shadowImg = beam?.hudDialShadowImg || null;
@@ -214,7 +214,7 @@ export function buildHudDialModel(beam) {
   if (mode & 2) {
     const steps = clampInt(beam?.hudRotationSteps, 1, 360, 12);
     const step = clampInt(beam?.hudRotationStep, 0, steps - 1, 0);
-    const angleDeg = ((step / steps) * 360 + this.initialRotation) % 360;
+    const angleDeg = ((step / steps) * 360 + initialRotation) % 360;
     radials.push({
       id: "rotation",
       kind: "rotation",
