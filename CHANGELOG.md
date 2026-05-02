@@ -1,4 +1,9 @@
 
+## [1.5.1] - 2026-05-02
+### :bug: Bug Fixes
+- [`b25cd28`](https://github.com/TinyDragonEgg/foundry-beams/commit/b25cd28933b15c3a365eddc49a246a933fb9ed22) - pass initialRotation to buildHudDialModel to avoid crash *(commit by [@TinyDragonEgg](https://github.com/TinyDragonEgg))*
+
+
 ## [1.5.0] - 2026-01-29
 ### :sparkles: New Features
 - [`1516a01`](https://github.com/gioppoluca/foundry-beams/commit/1516a0148b6dc4dd3428656f0f20e92392084a86) - noe API works also on player and start to implement HUD *(commit by [@gioppoluca](https://github.com/gioppoluca))*
@@ -227,3 +232,4 @@
 [1.4.8]: https://github.com/gioppoluca/foundry-beams/compare/1.4.7...1.4.8
 [1.4.9]: https://github.com/gioppoluca/foundry-beams/compare/1.4.8...1.4.9
 [1.5.0]: https://github.com/gioppoluca/foundry-beams/compare/1.4.9...1.5.0
+[1.5.1]: https://github.com/TinyDragonEgg/foundry-beams/compare/1.5.0...1.5.1
